@@ -18,8 +18,8 @@ SortBy              = "default"
     lastUpdated = ":date_full"
 
 [sidebar]
-    emoji    = "🍥"
-    subtitle = "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+    emoji    = "🌙"
+    subtitle = "只是一个一般死肥宅罢了"
     avatar   = "img/avatar.png"
 
 [article]
