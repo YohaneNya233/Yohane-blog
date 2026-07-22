@@ -6,7 +6,10 @@ links:
     description: "月下彼岸花"
     website: "https://www.soki.moe"
     image: "https://cdn.jsdelivr.net/gh/SokiSama/picked@main/avatar.jpg"
-
+  - title: "Qpomelo"
+    description: "aka 柚子 / 咕咕咕中的独立开发者"
+    website: "https://qpomelo.dev/"
+    image: "https://qpomelo.dev/icons/avatar.jpeg"
 menu:
   main:
     weight: -50
