@@ -1,0 +1,66 @@
+media:
+  label: 文章素材
+  input: content/post
+  output: content/post
+  categories: [image]
+  rename: safe
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: content/post
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}/index.md"
+    format: yaml-frontmatter
+    subfolders: true
+    operations:
+      rename: false
+    view:
+      layout: tree
+      node:
+        filename: index.md
+        hideDirs: nodes
+      fields: [title, date, draft]
+      primary: title
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: description
+        label: 摘要
+        type: text
+      - name: date
+        label: 日期
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: draft
+        label: 草稿
+        type: boolean
+        default: true
+      - name: categories
+        label: 分类
+        type: string
+        list: true
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: image
+        label: 封面文件名
+        description: 例如 cover.jpg；文件须上传到本文章目录
+        type: string
+      - name: body
+        label: 正文
+        type: rich-text
+        required: true
+        options:
+          format: markdown
+          media: false
