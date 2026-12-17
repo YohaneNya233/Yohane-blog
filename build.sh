@@ -4,6 +4,7 @@ set -euo pipefail
 
 GO_VERSION="1.27.5"
 HUGO_VERSION="0.172.2"
+DART_SASS_VERSION="1.109.0"
 TOOLS_DIR="${HOME}/.local"
 TEMP_DIR="$(mktemp -d)"
 
@@ -13,6 +14,11 @@ cleanup() {
 trap cleanup EXIT
 
 mkdir -p "${TOOLS_DIR}/hugo"
+
+echo "Installing Dart Sass ${DART_SASS_VERSION}..."
+curl -fsSL "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" -o "${TEMP_DIR}/dart-sass.tar.gz"
+tar -C "${TOOLS_DIR}" -xf "${TEMP_DIR}/dart-sass.tar.gz"
+export PATH="${TOOLS_DIR}/dart-sass:${PATH}"
 
 echo "Installing Go ${GO_VERSION}..."
 curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz" -o "${TEMP_DIR}/go.tar.gz"
