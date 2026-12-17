@@ -32,4 +32,4 @@ export PATH="${TOOLS_DIR}/hugo:${PATH}"
 
 go version
 hugo version
-hugo --gc
+hugo --gc "$@"
